@@ -1,0 +1,68 @@
+﻿<Window x:Class="Calculadora.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calculadora"
+        mc:Ignorable="d"
+        Title="Copito Cal." Height="600" Width="400">
+    <Grid>
+        <Grid Margin="50">
+            <!-- Columnas y filas -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <!-- Number pad -->
+            <Grid Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!-- 3x3 numbers -->
+                <Button Click="Button_WriteNumber" Grid.Column="0" Grid.Row="1" Content="9"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="1" Grid.Row="1" Content="8"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="2" Grid.Row="1" Content="7"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="0" Grid.Row="2" Content="6"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="1" Grid.Row="2" Content="5"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="2" Grid.Row="2" Content="4"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="0" Grid.Row="3" Content="3"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="1" Grid.Row="3" Content="2"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="2" Grid.Row="3" Content="1"></Button>
+                <Button Click="Button_WriteNumber" Grid.Column="0" Grid.Row="0" Content="0"></Button>
+                <!-- Operator -->
+                <Button Click="Button_Operator" Grid.Column="3" Grid.Row="0" Content="/"></Button>
+                <Button Click="Button_Operator" Grid.Column="3" Grid.Row="1" Content="*"></Button>
+                <Button Click="Button_Operator" Grid.Column="3" Grid.Row="2" Content="+"></Button>
+                <Button Click="Button_Operator" Grid.Column="3" Grid.Row="3" Content="-"></Button>
+                <!-- Equals -->
+                <Button Click="Button_Equals" Grid.Column="1" Grid.Row="0">=</Button>
+                <!-- Clear -->
+                <Button Click="Button_Clear" Grid.Column="2" Grid.Row="0">CL</Button>
+            </Grid>
+            <!--Previewer-->
+            <Grid Grid.Column="0" Grid.ColumnSpan="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding Terms}" FontSize="20" />
+                <TextBlock Grid.Row="1" Text="{Binding Preview}" FontSize="20" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
